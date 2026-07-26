@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets
+.env
+secrets/
+service-account*.json
+license.txt
+license.dat
+
+# Neuroimaging data and derivatives
+data/
+work/
+derivatives/
+outputs/
+models/
+reports/
+*.nii
+*.nii.gz
+*.mgz
+*.mgh
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

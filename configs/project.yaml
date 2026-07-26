@@ -1,0 +1,14 @@
+project:
+  name: BrainAge-Cloud
+  version: 0.1.0
+  random_seed: 42
+
+scientific_requirements:
+  cortical_thickness_required: true
+  freesurfer_qc_required: true
+  minimum_metadata:
+    - subject_id
+    - age
+    - sex
+    - dataset
+    - t1w_uri

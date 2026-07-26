@@ -1,0 +1,16 @@
+provider: google_cloud
+project_id: REPLACE_ME
+region: us-central1
+bucket_name: REPLACE_ME
+batch_service_account: REPLACE_ME
+
+paths:
+  raw: raw
+  work: work
+  freesurfer: derivatives/freesurfer
+  ants: derivatives/ants
+  fsl: derivatives/fsl
+  features: features
+  manifests: manifests
+  logs: logs
+  reports: reports

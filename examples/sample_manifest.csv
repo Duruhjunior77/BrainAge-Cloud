@@ -1,0 +1,2 @@
+subject_id,dataset,age,sex,t1w_uri,freesurfer_status,qc_status,feature_status,model_eligible
+sub-001,example,30,F,gs://REPLACE_ME/raw/sub-001/anat/sub-001_T1w.nii.gz,pending,pending,pending,false

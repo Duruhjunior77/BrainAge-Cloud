@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brainage-cloud"
+version = "0.1.0"
+description = "Cloud-first structural MRI brain-age platform with mandatory cortical-thickness processing."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Joseph Duruh"}]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "PyYAML>=6.0",
+  "nibabel>=5.2",
+  "scikit-learn>=1.4"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.3",
+  "mypy>=1.8"
+]
+cloud = [
+  "google-cloud-storage>=2.16",
+  "google-cloud-batch>=0.17"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

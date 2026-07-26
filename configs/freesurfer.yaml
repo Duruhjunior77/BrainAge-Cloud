@@ -1,0 +1,17 @@
+freesurfer:
+  version: "8.2.0"
+  command: recon-all
+  required_outputs:
+    - stats/lh.aparc.stats
+    - stats/rh.aparc.stats
+    - stats/aseg.stats
+    - surf/lh.thickness
+    - surf/rh.thickness
+  atlases:
+    - aparc
+  model_feature_families:
+    - cortical_thickness
+    - surface_area
+    - cortical_volume
+    - subcortical_volume
+    - intracranial_volume
