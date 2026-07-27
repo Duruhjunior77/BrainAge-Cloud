@@ -1,0 +1,57 @@
+Metadata-Version: 2.4
+Name: brainage-cloud
+Version: 0.1.1
+Summary: Cloud-first structural MRI brain-age platform with mandatory cortical-thickness processing.
+Author: Joseph Duruh
+License-Expression: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: numpy>=1.26
+Requires-Dist: pandas>=2.1
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: nibabel>=5.2
+Requires-Dist: scikit-learn>=1.4
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: ruff>=0.3; extra == "dev"
+Requires-Dist: mypy>=1.8; extra == "dev"
+Provides-Extra: cloud
+Requires-Dist: google-cloud-storage>=2.16; extra == "cloud"
+Requires-Dist: google-cloud-batch>=0.17; extra == "cloud"
+Dynamic: license-file
+
+# BrainAge-Cloud
+
+A cloud-first neuroimaging platform for reproducible brain-age estimation using structural MRI.
+
+## Core scientific requirement
+
+Cortical thickness is a required feature family. FreeSurfer processing is therefore a mandatory production stage for model-ready subjects.
+
+## Planned architecture
+
+- **GitHub** — source code, tests, configuration, documentation
+- **Google Colab** — exploration, quality control, feature engineering, model training
+- **Google Cloud Storage** — MRI data and derivatives
+- **Google Cloud Batch / Compute Engine** — FreeSurfer, ANTs, and FSL on Ubuntu Linux
+
+## First milestone
+
+`v0.1.0 — Single-subject cortical-thickness pipeline`
+
+Input:
+- one T1-weighted MRI
+
+Outputs:
+- left/right regional cortical thickness
+- cortical surface area
+- cortical gray-matter volume
+- subcortical volumes
+- intracranial volume
+- processing manifest update
+- quality-control status
+
+## Status
+
+Initial repository scaffold.

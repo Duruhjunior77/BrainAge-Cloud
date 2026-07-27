@@ -11,7 +11,7 @@ from brainage_cloud.contracts import (
 )
 from brainage_cloud.exceptions import InvalidSubjectError, StageExecutionError
 from brainage_cloud.state_machine import advance, mark_failed, mark_running
-from brainage_cloud.types import PipelineStage, SubjectRecord, SubjectStatus
+from brainage_cloud.records import PipelineStage, SubjectRecord, SubjectStatus
 
 
 class Pipeline:

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from brainage_cloud.exceptions import InvalidTransitionError
-from brainage_cloud.types import PipelineStage, SubjectRecord, SubjectStatus
+from brainage_cloud.records import PipelineStage, SubjectRecord, SubjectStatus
 
 
 _NEXT_STAGE = {

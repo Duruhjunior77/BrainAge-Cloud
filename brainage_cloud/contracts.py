@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Protocol
 
-from brainage_cloud.types import SubjectRecord
+from brainage_cloud.records import SubjectRecord
 
 
 class StorageBackend(Protocol):

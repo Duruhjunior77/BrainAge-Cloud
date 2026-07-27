@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from enum import StrEnum
+from enum import Enum
 from typing import Any, Dict, Optional
 
 
-class PipelineStage(StrEnum):
+class PipelineStage(str, Enum):
     INGEST = "ingest"
     VALIDATE = "validate"
     UPLOAD = "upload"
@@ -16,7 +16,7 @@ class PipelineStage(StrEnum):
     COMPLETE = "complete"
 
 
-class SubjectStatus(StrEnum):
+class SubjectStatus(str, Enum):
     PENDING = "pending"
     RUNNING = "running"
     SUCCEEDED = "succeeded"

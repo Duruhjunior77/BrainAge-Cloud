@@ -1,13 +1,27 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
-from brainage_cloud.types import SubjectRecord
+from brainage_cloud.records import SubjectRecord
+
+
+def uri_to_path(uri: str) -> Path:
+    parsed = urlparse(uri)
+
+    if parsed.scheme == "file":
+        path = unquote(parsed.path)
+
+        if os.name == "nt" and path.startswith("/") and len(path) > 3 and path[2] == ":":
+            path = path[1:]
+
+        return Path(path)
+
+    return Path(uri)
 
 
 class LocalStorageBackend:
-    """Development backend that treats local paths as durable URIs."""
-
     def __init__(self, root: str | Path) -> None:
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
@@ -23,8 +37,6 @@ class LocalStorageBackend:
 
 
 class MockFreeSurferBackend:
-    """Test backend. It never runs FreeSurfer and must not be used in production."""
-
     version = "mock-0"
 
     def __init__(self, output_root: str | Path) -> None:
@@ -33,6 +45,7 @@ class MockFreeSurferBackend:
 
     def submit(self, subject: SubjectRecord) -> str:
         subject_dir = self.output_root / subject.subject_id
+
         for relative in (
             "stats/lh.aparc.stats",
             "stats/rh.aparc.stats",
@@ -43,10 +56,12 @@ class MockFreeSurferBackend:
             output = subject_dir / relative
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text("mock", encoding="utf-8")
+
         return subject_dir.resolve().as_uri()
 
     def outputs_complete(self, output_uri: str) -> bool:
-        path = Path(output_uri.removeprefix("file://"))
+        path = uri_to_path(output_uri)
+
         required = (
             "stats/lh.aparc.stats",
             "stats/rh.aparc.stats",
@@ -54,6 +69,7 @@ class MockFreeSurferBackend:
             "surf/lh.thickness",
             "surf/rh.thickness",
         )
+
         return all((path / rel).exists() for rel in required)
 
 
